@@ -1,0 +1,40 @@
+# ============================================================
+# Secure Offline Facial Recognition & Liveness Detection
+# requirements.txt — local machine (Linux / macOS / Windows)
+#
+# Quick install:
+#   pip install -r requirements.txt
+# ============================================================
+
+# ------------------------------------------------------------------
+# Core vision & numerics
+# ------------------------------------------------------------------
+numpy>=1.24,<2.0
+opencv-python>=4.8.0          # webcam capture + Haar face detection
+                               # swap for opencv-python-headless on headless servers
+
+# ------------------------------------------------------------------
+# Liveness detection — MediaPipe Face Mesh (Tasks API)
+# ------------------------------------------------------------------
+mediapipe>=0.10.14            # offline face mesh — Tasks API only (mp.solutions removed)
+
+# ------------------------------------------------------------------
+# Face recognition — ONNX runtime (default, cross-platform, no GPU needed)
+# Works with the pretrained InsightFace MobileFaceNet downloaded by
+# scripts/download_models.py
+# ------------------------------------------------------------------
+onnxruntime>=1.16.0
+
+# ------------------------------------------------------------------
+# Face recognition — TFLite / TensorFlow (optional, heavier)
+# Uncomment ONE if you prefer TFLite over ONNX:
+# ------------------------------------------------------------------
+# tensorflow>=2.13,<3.0          # full TF — macOS / Windows / Linux x86_64
+# ai-edge-litert>=1.0            # modern tflite replacement (recommended for TF >= 2.16)
+# tflite-runtime>=2.14           # lightweight — Linux x86_64 / ARM only (schema <= 2.14)
+
+# ------------------------------------------------------------------
+# Testing
+# ------------------------------------------------------------------
+pytest>=7.4
+pytest-cov>=4.1
