@@ -1,0 +1,32 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# React Native
+.bundle/
+.gradle/
+*.keystore
+!debug.keystore
+
+# Android
+android/build/
+android/app/build/
+android/.idea/
+android/local.properties
+
+# iOS
+ios/build/
+ios/Pods/
+ios/DerivedData/
+*.xcworkspace
+!ios/*.xcworkspace
+
+# Metro
+.metro-health-check*
+
+# Misc
+.DS_Store
+*.env
+.env.local
+coverage/
